@@ -1,10 +1,11 @@
 const pasteService = require('../services/pasteService');
 const prisma = require('../config/database');
+const getFrontendUrl = require('../config/frontendUrl');
 
 async function createPaste(req, res, next) {
   try {
     const paste = await pasteService.createPaste(prisma, req.validatedBody);
-    const frontendUrl = process.env.FRONTEND_URL || 'https://frontend-mu-eight-jcexxic1vh.vercel.app';
+    const frontendUrl = getFrontendUrl();
     res.status(201).json({
       success: true,
       data: { id: paste.slug, url: `${frontendUrl}/paste/${paste.slug}` },

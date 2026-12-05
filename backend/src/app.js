@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
+const getFrontendUrl = require('./config/frontendUrl');
 const pasteRoutes = require('./routes/pasteRoutes');
 const apiLimiter = require('./middleware/rateLimiter');
 const { notFound, errorHandler } = require('./middleware/errorMiddleware');
@@ -8,7 +9,10 @@ const { notFound, errorHandler } = require('./middleware/errorMiddleware');
 const app = express();
 app.use(helmet());
 app.use(cors({
-  origin: process.env.FRONTEND_URL || 'https://frontend-mu-eight-jcexxic1vh.vercel.app',
+  origin: (origin, callback) => {
+    const frontendUrl = getFrontendUrl();
+    callback(null, !origin || origin === frontendUrl);
+  },
   methods: ['GET', 'POST'],
 }));
 app.use(express.json({ limit: '150kb' }));

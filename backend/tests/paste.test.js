@@ -21,11 +21,24 @@ beforeEach(() => {
 });
 
 test('creates a paste', async () => {
+  process.env.FRONTEND_URL = 'http://localhost:3000/';
   prisma.paste.create.mockResolvedValue({ slug: 'Abcd1234_xyz', viewCount: 0 });
   const res = await request(app).post('/api/pastes').send({ content: 'Hello World' });
   expect(res.status).toBe(201);
   expect(res.body.success).toBe(true);
-  expect(res.body.data.url).toContain('/paste/');
+  expect(res.body.data.url).toBe('http://localhost:3000/paste/Abcd1234_xyz');
+});
+
+test('allows CORS preflight when the configured frontend URL ends with a slash', async () => {
+  process.env.FRONTEND_URL = 'https://frontend-mu-eight-jcexxic1vh.vercel.app/';
+  const res = await request(app)
+    .options('/api/pastes')
+    .set('Origin', 'https://frontend-mu-eight-jcexxic1vh.vercel.app')
+    .set('Access-Control-Request-Method', 'POST')
+    .set('Access-Control-Request-Headers', 'content-type');
+
+  expect(res.status).toBe(204);
+  expect(res.headers['access-control-allow-origin']).toBe('https://frontend-mu-eight-jcexxic1vh.vercel.app');
 });
 
 test('retrieves a paste', async () => {
