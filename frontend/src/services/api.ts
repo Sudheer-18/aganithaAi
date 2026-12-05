@@ -2,7 +2,7 @@ import axios from "axios";
 import type { PasteCreateResponse, PasteView } from "@/src/types/paste";
 
 const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api",
+  baseURL: process.env.NEXT_PUBLIC_API_URL || "https://aganithaai.onrender.com/api",
 });
 
 export async function createPaste(payload: {

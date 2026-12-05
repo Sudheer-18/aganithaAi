@@ -3,7 +3,7 @@ require('dotenv').config();
 const app = require('./app');
 const prisma = require('./config/database');
 
-for (const name of ['DATABASE_URL', 'FRONTEND_URL']) {
+for (const name of ['DATABASE_URL']) {
   if (!process.env[name]) {
     console.error(`Missing required environment variable: ${name}`);
     process.exit(1);

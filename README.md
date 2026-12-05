@@ -63,12 +63,25 @@ pastebin-app/
 1. Create a Neon database.
 2. Copy `backend/.env.example` to `backend/.env`.
 3. Set `DATABASE_URL` to your Neon connection string.
-4. Set `FRONTEND_URL=http://localhost:3000`.
+4. Set `FRONTEND_URL=http://localhost:3000` for local development.
 5. Copy `frontend/.env.local.example` or create `frontend/.env.local` with:
 
 ```text
 NEXT_PUBLIC_API_URL=http://localhost:5000/api
 ```
+
+## Production deployment
+
+Configure these environment variables in the hosting dashboards:
+
+- Vercel frontend: `NEXT_PUBLIC_API_URL=https://aganithaai.onrender.com/api`
+- Render backend: `FRONTEND_URL=https://frontend-mu-eight-jcexxic1vh.vercel.app`
+- Render backend: set `DATABASE_URL` to the production database connection string.
+
+The frontend and backend use these deployment URLs as defaults when the
+corresponding URL variable is not set. A configured hosting-dashboard value
+takes precedence. Keep local `.env` files set to localhost when running both
+services locally.
 
 ## Install
 
